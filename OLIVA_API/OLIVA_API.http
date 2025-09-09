@@ -1,0 +1,6 @@
+@OLIVA_API_HostAddress = http://localhost:5022
+
+GET {{OLIVA_API_HostAddress}}/tovarmain/
+Accept: application/json
+
+###
