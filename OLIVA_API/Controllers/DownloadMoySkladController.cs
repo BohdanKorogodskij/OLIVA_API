@@ -12,7 +12,9 @@ namespace OLIVA_API.Controllers
     [ApiController]
     public class DownloadMoySkladController : ControllerBase
     {
+        //поле для работы контроллера
         private readonly ILogger<TovarMainController> _logger;
+
         private IDownloadFronMoySklad _downloadFromMySklad;
         private IDBUpdate _dbUpdate;
         private IRESEEDIdent _reseedIdent;

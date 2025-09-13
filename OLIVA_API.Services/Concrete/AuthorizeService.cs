@@ -10,15 +10,27 @@ using System.Threading.Tasks;
 
 namespace OLIVA_API.Services.Concrete
 {
+    //сырой класс по работе с данными пользователей, не доделал!
     public class AuthorizeService : IAuthentication
     {
+        //поле для конекшена
         private string connectionString = string.Empty;
-        public AuthorizeService(IConfiguration config)
+        //конструктор класса с инитами
+        public AuthorizeService(
+            //приходит конекшн из appsettings.json
+            IConfiguration config
+            )
         {
+            //инициализация конекшена к базе данных
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
-        public int AddRole(string roleName)
+        //метод по работе - добавления новой роли каким-то пользователям
+        public int AddRole(
+            //параметр - имя новой роли
+            string roleName
+            )
         {
+
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
