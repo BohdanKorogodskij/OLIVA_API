@@ -28,7 +28,7 @@ namespace OLIVA_API.Services.Concrete
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@Name", item.Product.Name);
-                        command.Parameters.AddWithValue("@SalePrice", item.Product.SalePrices[0]);
+                        command.Parameters.AddWithValue("@SalePrice", item.Product.SalePrices[0].Value);
 
                         command.ExecuteNonQuery();
                     }

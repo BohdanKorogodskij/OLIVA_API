@@ -23,7 +23,7 @@ namespace OLIVA_API.Services.Concrete
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                string sql = "SELECT Id, Name FROM dbo.Tovar ORDER BY id OFFSET @offset ROWS FETCH NEXT @fetchNext ROWS ONLY";
+                string sql = "SELECT Id, Name, SalePrice FROM dbo.Tovar ORDER BY id OFFSET @offset ROWS FETCH NEXT @fetchNext ROWS ONLY";
                 SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.AddWithValue("@offset", offset);
                 command.Parameters.AddWithValue("@fetchNext", fetchNext);
@@ -35,7 +35,8 @@ namespace OLIVA_API.Services.Concrete
                         tovarAll.Add(new Tovar
                         {
                             Id = Convert.ToInt32(reader["Id"]),
-                            Name = reader["Name"].ToString()
+                            Name = reader["Name"].ToString(),
+                            SalePrice = Convert.ToInt32(reader["SalePrice"])
                         });
                     }
                     connection.Close();
