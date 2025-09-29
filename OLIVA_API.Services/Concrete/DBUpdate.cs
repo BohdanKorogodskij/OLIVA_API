@@ -22,7 +22,7 @@ namespace OLIVA_API.Services.Concrete
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                string sql = "INSERT INTO dbo.Tovar(Name, SalePrice, Description) VALUES(@Name, @SalePrice, @Description)";
+                string sql = "INSERT INTO dbo.Tovar(Name, SalePrice, Description, imgPath) VALUES(@Name, @SalePrice, @Description, @imgPath)";
                 foreach (Assortment item in tovar)
                 {
                     using (SqlCommand command = new SqlCommand(sql, connection))
@@ -30,6 +30,7 @@ namespace OLIVA_API.Services.Concrete
                         command.Parameters.AddWithValue("@Name", item.Product.Name);
                         command.Parameters.AddWithValue("@SalePrice", item.Product.SalePrices[0].Value);
                         command.Parameters.AddWithValue("@Description", item.Product.Description == string.Empty || item.Product.Description == null ? "Описание отсутствует" : item.Product.Description);
+                        command.Parameters.AddWithValue("@imgPath", item.Product.Meta.Href);
 
                         command.ExecuteNonQuery();
                     }
