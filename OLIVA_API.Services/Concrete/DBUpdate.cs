@@ -22,12 +22,13 @@ namespace OLIVA_API.Services.Concrete
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                string sql = "INSERT INTO dbo.Tovar(Name) VALUES(@Name)";
+                string sql = "INSERT INTO dbo.Tovar(Name, SalePrice) VALUES(@Name, @SalePrice)";
                 foreach (Assortment item in tovar)
                 {
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
-                        command.Parameters.AddWithValue("@Name", item.Name);
+                        command.Parameters.AddWithValue("@Name", item.Product.Name);
+                        command.Parameters.AddWithValue("@SalePrice", item.Product.SalePrices[0]);
 
                         command.ExecuteNonQuery();
                     }

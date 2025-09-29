@@ -10,5 +10,6 @@ namespace OLIVA_API.Entities
     {
         public int Id { get; set; }
         public string Name { get; set; }
+        public int SalePrice { get; set; }
     }
 }
