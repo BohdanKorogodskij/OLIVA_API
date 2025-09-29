@@ -36,7 +36,8 @@ namespace OLIVA_API.Services.Concrete
                         {
                             Id = Convert.ToInt32(reader["Id"]),
                             Name = reader["Name"].ToString(),
-                            SalePrice = Convert.ToInt32(reader["SalePrice"])
+                            SalePrice = Convert.ToInt32(reader["SalePrice"]),
+                            Description = reader["Description"].ToString()
                         });
                     }
                     connection.Close();
