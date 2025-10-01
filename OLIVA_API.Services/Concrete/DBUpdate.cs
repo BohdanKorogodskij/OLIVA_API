@@ -30,7 +30,7 @@ namespace OLIVA_API.Services.Concrete
                         command.Parameters.AddWithValue("@Name", item.Product.Name);
                         command.Parameters.AddWithValue("@SalePrice", item.Product.SalePrices[0].Value);
                         command.Parameters.AddWithValue("@Description", item.Product.Description == string.Empty || item.Product.Description == null ? "Описание отсутствует" : item.Product.Description);
-                        command.Parameters.AddWithValue("@imgPath", item.Product.Meta.Href);
+                        command.Parameters.AddWithValue("@imgPath", item.Product.Meta.Href + "/images");
 
                         command.ExecuteNonQuery();
                     }

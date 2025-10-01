@@ -49,6 +49,8 @@ namespace OLIVA_API.Controllers
             query.Limit(limitVal);
 
             List<Assortment> tovarAll = _downloadFromMySklad.DownloadTovars(query);
+            
+
             if (tovarAll.Count != 0)
             {
                 bool check = _dbUpdate.UpdateStart(tovarAll);
