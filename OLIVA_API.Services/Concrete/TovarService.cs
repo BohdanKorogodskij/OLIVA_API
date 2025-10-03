@@ -27,7 +27,7 @@ namespace OLIVA_API.Services.Concrete
                     "Id, " +
                     "Name, " +
                     "SalePrice, " +
-                    "Description, " +
+                    "Description " +
                     "FROM dbo.Tovar ORDER BY id OFFSET @offset ROWS FETCH NEXT @fetchNext ROWS ONLY";
                 SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.AddWithValue("@offset", offset);
