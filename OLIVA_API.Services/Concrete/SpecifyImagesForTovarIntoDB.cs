@@ -40,7 +40,7 @@ namespace OLIVA_API.Services.Concrete
                         imgTovar.Add(new ImgOfTovar
                         {
                             ImgPath = reader["ImageName"].ToString(),
-                            TovarId = Convert.ToInt32(reader["TovarId"])
+                            TovarId = reader["TovarId"].ToString()
                         });
                     }
                     connection.Close();
