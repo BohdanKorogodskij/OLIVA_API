@@ -12,6 +12,6 @@ namespace OLIVA_API.Entities
         public string Name { get; set; }
         public int SalePrice { get; set; }
         public string Description { get; set; }
-        public string imgPath { get; set; }
+        public string[] imgPath { get; set; }
     }
 }
