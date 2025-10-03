@@ -18,7 +18,7 @@ namespace OLIVA_API
             builder.Services.AddTransient<IDownloadTovar, DownloadTovar>();
             builder.Services.AddTransient<IDBUpdate, DBUpdate>();
             builder.Services.AddTransient<IAuthentication, AuthorizeService>();
-            builder.Services.AddTransient<IDownloadFronMoySklad, DownloadFronMoySklad>();
+            builder.Services.AddTransient<IDownloadFronMoySklad, DownloadFromMoySklad>();
             builder.Services.AddTransient<ICleanTovarTable, CleanTovarTable>();
             builder.Services.AddTransient<IRESEEDIdent, RESEEDIdent>();
             builder.Services.AddTransient<ISpecifyImagesForTovarIntoDB, SpecifyImagesForTovarIntoDB>();

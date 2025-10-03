@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace OLIVA_API.Services.Concrete
 {
-    public class DownloadFronMoySklad : IDownloadFronMoySklad
+    public class DownloadFromMoySklad : IDownloadFronMoySklad
     {
         public List<Assortment> DownloadTovars(AssortmentApiParameterBuilder? query)
         {

@@ -1,5 +1,6 @@
 ﻿using Confiti.MoySklad.Remap.Api;
 using Confiti.MoySklad.Remap.Client;
+using Confiti.MoySklad.Remap.Entities;
 using Microsoft.Extensions.Configuration;
 using OLIVA_API.Entities;
 using OLIVA_API.Services.Abstract;
@@ -60,8 +61,11 @@ namespace OLIVA_API.Services.Concrete
             };
             var api = new MoySkladApi(credentials);
             var imagesResponse = api.Product.Images.GetAllAsync(Guid.Parse(tovarId));
-            foreach (var image in imagesResponse.Result.Payload.Rows)
+            foreach (Image image in imagesResponse.Result.Payload.Rows)
             {
+                //соединить в базе картинку и товар
+
+
                 var imageDataResponse = api.Product.Images.DownloadAsync(image);
 
                 using (imageDataResponse.Result.Payload)
