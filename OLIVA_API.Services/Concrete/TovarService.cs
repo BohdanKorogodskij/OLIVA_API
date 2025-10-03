@@ -74,7 +74,7 @@ namespace OLIVA_API.Services.Concrete
                             Name = reader["Name"].ToString(),
                             SalePrice = Convert.ToInt32(reader["SalePrice"]),
                             Description = reader["Description"].ToString(),
-                            imgPath = _specifyImagesForTovarIntoDB.GetTovarIdImg(Convert.ToInt32(reader["TovarIdSklad"]))
+                            imgPath = _specifyImagesForTovarIntoDB.GetTovarIdImg(reader["TovarIdSklad"].ToString())
                         });
                     }
                     connection.Close();

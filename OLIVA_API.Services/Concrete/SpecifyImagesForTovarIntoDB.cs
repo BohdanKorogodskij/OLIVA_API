@@ -20,7 +20,7 @@ namespace OLIVA_API.Services.Concrete
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
-        public List<ImgOfTovar> GetTovarIdImg(int id)
+        public List<ImgOfTovar> GetTovarIdImg(string id)
         {
             List<ImgOfTovar> imgTovar = new List<ImgOfTovar>();
 
