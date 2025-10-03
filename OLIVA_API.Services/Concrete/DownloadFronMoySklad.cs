@@ -23,7 +23,7 @@ namespace OLIVA_API.Services.Concrete
         {
             var credentials = new MoySkladCredentials()
             {
-                //AccessToken = "your-access-token"
+                //AccessToken = "d793c616291050f8f22b9200ff823d5ccc5f7f1a"
                 // или
                 Username = "admin@oliva",
                 Password = "9897710957",

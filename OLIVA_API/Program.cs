@@ -36,8 +36,10 @@ namespace OLIVA_API
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
+            app.UseStaticFiles();
 
             app.UseHttpsRedirection();
+
 
             app.UseAuthorization();
 
