@@ -17,6 +17,33 @@ namespace OLIVA_API.Services.Concrete
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
+
+        public List<TovarIdOnly> GetAllTovarId()
+        {
+            List<TovarIdOnly> tovarIdAll = new List<TovarIdOnly>();
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = "SELECT " +
+                    "TovarIdSklad" +
+                    "FROM dbo.Tovar ORDER BY Id";
+                SqlCommand command = new SqlCommand(sql, connection);
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        tovarIdAll.Add(new TovarIdOnly
+                        {
+                            tovarId = reader["TovarIdSklad"].ToString()
+                        });
+                    }
+                    connection.Close();
+                }
+            }
+            return tovarIdAll;
+        }
+
         public List<Tovar> GetAllTovars(int? offset = 0, int? fetchNext = 0)
         {
             List<Tovar> tovarAll = new List<Tovar>();

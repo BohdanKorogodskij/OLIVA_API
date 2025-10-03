@@ -21,13 +21,15 @@ namespace OLIVA_API.Controllers
         private IRESEEDIdent _reseedIdent;
         private ICleanTovarTable _cleanTovarTable;
         private ISpecifyImagesForTovarIntoDB _specifyImagesForTovarIntoDB;
+        private ITovarService _tovarService;
 
         public DownloadMoySkladController(ILogger<TovarMainController> logger,
             IDownloadFronMoySklad downloadFromMySklad,
             IDBUpdate dbUpdate,
             IRESEEDIdent reseedIdent,
             ICleanTovarTable cleanTovarTable,
-            ISpecifyImagesForTovarIntoDB specifyImagesForTovarIntoDB)
+            ISpecifyImagesForTovarIntoDB specifyImagesForTovarIntoDB,
+            ITovarService tovarService)
         {
             _logger = logger;
             _downloadFromMySklad = downloadFromMySklad;
@@ -35,6 +37,7 @@ namespace OLIVA_API.Controllers
             _reseedIdent = reseedIdent;
             _cleanTovarTable = cleanTovarTable;
             _specifyImagesForTovarIntoDB = specifyImagesForTovarIntoDB;
+            _tovarService = tovarService;
         }
 
         // GET: api/<DownloadMoySkladController>
@@ -74,12 +77,12 @@ namespace OLIVA_API.Controllers
             }
             BREAK:
 
-            List<ImgOfTovar> tovarsImageDB = _specifyImagesForTovarIntoDB.GetAllTovarIdImg();
+            List<TovarIdOnly> tovarsImageDB = _tovarService.GetAllTovarId();
 
             //перебор по tovarId
             foreach (var tovarImg in tovarsImageDB)
             {
-                bool resultImg = _specifyImagesForTovarIntoDB.DownloadImage(tovarImg.TovarId);
+                bool resultImg = _specifyImagesForTovarIntoDB.DownloadImage(tovarImg.tovarId);
             }
             return new string[] { "ДА!", "СДЕЛАНО!" };
         }

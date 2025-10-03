@@ -10,5 +10,6 @@ namespace OLIVA_API.Services.Abstract
     public interface ITovarService
     {
         public List<Tovar> GetAllTovars(int? offset, int? fetchNext);
+        public List<TovarIdOnly> GetAllTovarId();
     }
 }
