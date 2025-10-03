@@ -10,7 +10,7 @@ namespace OLIVA_API.Services.Abstract
     public interface ISpecifyImagesForTovarIntoDB
     {
         bool DownloadImage(string tovarId);
-        public List<ImgOfTovar> GetAllTovarIdImg();
+        public List<ImgOfTovar> GetTovarIdImg(int id);
         bool SpecifyImageToTovar(string tovarId, string imgName);
     }
 }

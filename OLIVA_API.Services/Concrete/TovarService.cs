@@ -12,10 +12,13 @@ namespace OLIVA_API.Services.Concrete
 {
     public class TovarService : ITovarService
     {
+        private ISpecifyImagesForTovarIntoDB _specifyImagesForTovarIntoDB;
+        
         private string connectionString = string.Empty;
-        public TovarService(IConfiguration config)
+        public TovarService(IConfiguration config, ISpecifyImagesForTovarIntoDB specifyImagesForTovarIntoDB)
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
+            _specifyImagesForTovarIntoDB = specifyImagesForTovarIntoDB;
         }
 
         public List<TovarIdOnly> GetAllTovarId()
@@ -55,7 +58,7 @@ namespace OLIVA_API.Services.Concrete
                     "Name, " +
                     "SalePrice, " +
                     "Description," +
-                    " " +
+                    "TovarIdSklad " +
                     "FROM dbo.Tovar ORDER BY id OFFSET @offset ROWS FETCH NEXT @fetchNext ROWS ONLY";
                 SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.AddWithValue("@offset", offset);
@@ -70,7 +73,8 @@ namespace OLIVA_API.Services.Concrete
                             Id = Convert.ToInt32(reader["Id"]),
                             Name = reader["Name"].ToString(),
                             SalePrice = Convert.ToInt32(reader["SalePrice"]),
-                            Description = reader["Description"].ToString()
+                            Description = reader["Description"].ToString(),
+                            imgPath = _specifyImagesForTovarIntoDB.GetTovarIdImg(Convert.ToInt32(reader["TovarIdSklad"]))
                         });
                     }
                     connection.Close();

@@ -20,7 +20,7 @@ namespace OLIVA_API.Services.Concrete
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
-        public List<ImgOfTovar> GetAllTovarIdImg()
+        public List<ImgOfTovar> GetTovarIdImg(int id)
         {
             List<ImgOfTovar> imgTovar = new List<ImgOfTovar>();
 
@@ -30,8 +30,9 @@ namespace OLIVA_API.Services.Concrete
                 string sql = "SELECT " +
                     "ImageName, " +
                     "TovarId " +
-                    "FROM dbo.ImageOfTovarId ORDER BY Id";
+                    "FROM dbo.ImageOfTovarId Where TovarId = @id";
                 SqlCommand command = new SqlCommand(sql, connection);
+                command.Parameters.AddWithValue("@id", id);
 
                 using (SqlDataReader reader = command.ExecuteReader())
                 {
