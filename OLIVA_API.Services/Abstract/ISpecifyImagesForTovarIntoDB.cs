@@ -8,6 +8,6 @@ namespace OLIVA_API.Services.Abstract
 {
     public interface ISpecifyImagesForTovarIntoDB
     {
-        bool SpecifyImage();
+        bool SpecifyImage(string tovarId);
     }
 }

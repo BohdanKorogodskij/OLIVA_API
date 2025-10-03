@@ -16,20 +16,17 @@ namespace OLIVA_API.Controllers
         private ITovarService _tovarService;
         private IDownloadTovar _downloadTovar;
         private IDBUpdate _dbUpdate;
-        private ISaveImgFromMoySklad _saveImgFromMoySklad;
 
 
         public TovarMainController(ILogger<TovarMainController> logger,
             ITovarService tovarService,
             IDownloadTovar downloadTovar,
-            IDBUpdate dbUpdate,
-            ISaveImgFromMoySklad saveImgFromMoySklad)
+            IDBUpdate dbUpdate)
         {
             _logger = logger;
             _tovarService = tovarService;
             _downloadTovar = downloadTovar;
             _dbUpdate = dbUpdate;
-            _saveImgFromMoySklad = saveImgFromMoySklad;
         }
 
         // GET: api/<TovarMainController>
@@ -40,40 +37,6 @@ namespace OLIVA_API.Controllers
             List<Tovar> tovars = _tovarService.GetAllTovars(offset, fetchNext);
             //test
             //bool resultDownloadImg = _saveImgFromMoySklad.SaveImg();
-
-
-            var credentials = new MoySkladCredentials()
-            {
-                //AccessToken = "d793c616291050f8f22b9200ff823d5ccc5f7f1a"
-                // или
-                Username = "admin@oliva",
-                Password = "9897710957",
-            };
-            var api = new MoySkladApi(credentials);
-            var imagesResponse = api.Product.Images.GetAllAsync(Guid.Parse("c74af8ff-65ed-11ea-0a80-0559006e9ec6"));
-            foreach (var image in imagesResponse.Result.Payload.Rows)
-            {
-                var imageDataResponse = api.Product.Images.DownloadAsync(image);
-
-                using (imageDataResponse.Result.Payload)
-                {
-                    if (imageDataResponse.Result.Payload is MemoryStream memoryStream)
-                    {
-                        var imageData = memoryStream.ToArray();
-                        using (var ms = new MemoryStream(imageData))
-                        {
-                            using (var fs = new FileStream("wwwroot/images/" + $"{image.Filename}", FileMode.Create))
-                            {
-                                ms.WriteTo(fs);
-                            }
-                        }
-                        // обработать изображение
-                    }
-                }
-            }
-
-
-
             return tovars;
         }
 
