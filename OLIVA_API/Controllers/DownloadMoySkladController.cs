@@ -74,7 +74,7 @@ namespace OLIVA_API.Controllers
             }
             BREAK:
 
-            List<ImgOfTovar> tovarsImageDB = _dbUpdate.GetAllTovarIdImg();
+            List<ImgOfTovar> tovarsImageDB = _specifyImagesForTovarIntoDB.GetAllTovarIdImg();
 
             //перебор по tovarId
             foreach (var tovarImg in tovarsImageDB)
