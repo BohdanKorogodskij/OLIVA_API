@@ -62,7 +62,7 @@ namespace OLIVA_API.Controllers
                         var imageData = memoryStream.ToArray();
                         using (var ms = new MemoryStream(imageData))
                         {
-                            using (var fs = new FileStream("wwwroot/images", FileMode.Create))
+                            using (var fs = new FileStream("wwwroot/images/" + $"{image.Filename}", FileMode.Create))
                             {
                                 ms.WriteTo(fs);
                             }
