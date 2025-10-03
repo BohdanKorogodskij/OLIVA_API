@@ -19,18 +19,21 @@ namespace OLIVA_API.Controllers
         private IDBUpdate _dbUpdate;
         private IRESEEDIdent _reseedIdent;
         private ICleanTovarTable _cleanTovarTable;
+        private ISpecifyImagesForTovarIntoDB _specifyImagesForTovarIntoDB;
 
         public DownloadMoySkladController(ILogger<TovarMainController> logger,
             IDownloadFronMoySklad downloadFromMySklad,
             IDBUpdate dbUpdate,
             IRESEEDIdent reseedIdent,
-            ICleanTovarTable cleanTovarTable)
+            ICleanTovarTable cleanTovarTable,
+            ISpecifyImagesForTovarIntoDB specifyImagesForTovarIntoDB)
         {
             _logger = logger;
             _downloadFromMySklad = downloadFromMySklad;
             _dbUpdate = dbUpdate;
             _reseedIdent = reseedIdent;
             _cleanTovarTable = cleanTovarTable;
+            _specifyImagesForTovarIntoDB = specifyImagesForTovarIntoDB;
         }
 
         // GET: api/<DownloadMoySkladController>
@@ -53,7 +56,7 @@ namespace OLIVA_API.Controllers
 
             if (tovarAll.Count != 0)
             {
-                //сохранил в базе в том числе и ссылки на картинки
+                //сохранил в базе в том числе и Id товаров для вытаскивания картинок
                 bool check = _dbUpdate.UpdateStart(tovarAll);
                 //
 
