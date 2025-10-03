@@ -1,6 +1,7 @@
 ﻿using Confiti.MoySklad.Remap.Entities;
 using Confiti.MoySklad.Remap.Queries;
 using Microsoft.AspNetCore.Mvc;
+using OLIVA_API.Entities;
 using OLIVA_API.Services.Abstract;
 using OLIVA_API.Services.Concrete;
 
@@ -60,6 +61,7 @@ namespace OLIVA_API.Controllers
                 bool check = _dbUpdate.UpdateStart(tovarAll);
                 //
 
+
                 if (!check) goto BREAK;
 
                 offsetVal += tovarAll.Count;
@@ -72,6 +74,14 @@ namespace OLIVA_API.Controllers
             }
             BREAK:
 
+            List<ImgOfTovar> tovarsImageDB = _dbUpdate.GetAllTovarIdImg();
+
+            //перебор по tovarId
+            foreach (var tovarImg in tovarsImageDB)
+            {
+                bool resultImg = _specifyImagesForTovarIntoDB.SpecifyImage(tovarImg);
+
+            }
             return new string[] { "ДА!", "СДЕЛАНО!" };
         }
 

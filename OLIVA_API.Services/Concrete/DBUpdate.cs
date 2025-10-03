@@ -1,5 +1,6 @@
 ﻿using Confiti.MoySklad.Remap.Entities;
 using Microsoft.Extensions.Configuration;
+using OLIVA_API.Entities;
 using OLIVA_API.Services.Abstract;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,36 @@ namespace OLIVA_API.Services.Concrete
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
+
+        public List<ImgOfTovar> GetAllTovarIdImg()
+        {
+            List<ImgOfTovar> imgTovar = new List<ImgOfTovar>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = "SELECT " +
+                    "ImageName, " +
+                    "TovarId " +
+                    "FROM dbo.ImageOfTovarId ORDER BY Id";
+                SqlCommand command = new SqlCommand(sql, connection);
+
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        imgTovar.Add(new ImgOfTovar
+                        {
+                            ImgPath = reader["ImageName"].ToString(),
+                            TovarId = Convert.ToInt32(reader["TovarId"])
+                        });
+                    }
+                    connection.Close();
+                }
+            }
+            return imgTovar;
+        }
+
         public bool UpdateStart(List<Assortment> tovar)
         {
             using (SqlConnection connection = new SqlConnection(connectionString))
