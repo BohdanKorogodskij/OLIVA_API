@@ -11,6 +11,6 @@ namespace OLIVA_API.Services.Abstract
     public interface IDBUpdate
     {
         public bool UpdateStart(List<Assortment> tovar);
-        public List<ImgOfTovar> GetAllTovarIdImg();
+        
     }
 }
