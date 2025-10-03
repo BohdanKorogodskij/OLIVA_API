@@ -53,7 +53,10 @@ namespace OLIVA_API.Controllers
 
             if (tovarAll.Count != 0)
             {
+                //сохранил в базе в том числе и ссылки на картинки
                 bool check = _dbUpdate.UpdateStart(tovarAll);
+                //
+
                 if (!check) goto BREAK;
 
                 offsetVal += tovarAll.Count;
