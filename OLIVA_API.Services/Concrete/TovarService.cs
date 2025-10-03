@@ -25,7 +25,7 @@ namespace OLIVA_API.Services.Concrete
             {
                 connection.Open();
                 string sql = "SELECT " +
-                    "TovarIdSklad" +
+                    "TovarIdSklad " +
                     "FROM dbo.Tovar ORDER BY Id";
                 SqlCommand command = new SqlCommand(sql, connection);
 
