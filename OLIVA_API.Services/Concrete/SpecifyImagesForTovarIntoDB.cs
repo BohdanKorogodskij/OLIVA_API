@@ -49,7 +49,7 @@ namespace OLIVA_API.Services.Concrete
             return imgTovar;
         }
 
-        public bool SpecifyImage(string tovarId)
+        public bool DownloadImage(string tovarId)
         {
             bool result = false;
             var credentials = new MoySkladCredentials()
@@ -64,7 +64,7 @@ namespace OLIVA_API.Services.Concrete
             foreach (Image image in imagesResponse.Result.Payload.Rows)
             {
                 //соединить в базе картинку и товар
-
+                SpecifyImageToTovar(tovarId, image.Filename);
 
                 var imageDataResponse = api.Product.Images.DownloadAsync(image);
 
@@ -84,6 +84,31 @@ namespace OLIVA_API.Services.Concrete
                     }
                 }
             }
+            return result;
+        }
+
+        public bool SpecifyImageToTovar(string tovarId, string imgName)
+        {
+            bool result = false;
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string sql = "INSERT INTO dbo.ImageOfTovarId(" +
+                    "ImageName, " +
+                    "TovarId) VALUES(" +
+                                        "@ImageName, " +
+                                        "@TovarId)";
+                
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@ImageName", imgName);
+                    command.Parameters.AddWithValue("@TovarId", tovarId);
+
+                    command.ExecuteNonQuery();
+                }
+                
+            }
+            result = true;
             return result;
         }
     }
