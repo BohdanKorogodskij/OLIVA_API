@@ -61,26 +61,29 @@ namespace OLIVA_API.Services.Concrete
             };
             var api = new MoySkladApi(credentials);
             var imagesResponse = api.Product.Images.GetAllAsync(Guid.Parse(tovarId));
-            foreach (Image image in imagesResponse.Result.Payload.Rows)
+            if (imagesResponse.Result.Payload.Rows.Length != 0)
             {
-                //соединить в базе картинку и товар
-                SpecifyImageToTovar(tovarId, image.Filename);
-
-                var imageDataResponse = api.Product.Images.DownloadAsync(image);
-
-                using (imageDataResponse.Result.Payload)
+                foreach (Image image in imagesResponse.Result.Payload.Rows)
                 {
-                    if (imageDataResponse.Result.Payload is MemoryStream memoryStream)
+                    //соединить в базе картинку и товар
+                    SpecifyImageToTovar(tovarId, image.Filename);
+
+                    var imageDataResponse = api.Product.Images.DownloadAsync(image);
+
+                    using (imageDataResponse.Result.Payload)
                     {
-                        var imageData = memoryStream.ToArray();
-                        using (var ms = new MemoryStream(imageData))
+                        if (imageDataResponse.Result.Payload is MemoryStream memoryStream)
                         {
-                            using (var fs = new FileStream("wwwroot/images/" + $"{image.Filename}", FileMode.Create))
+                            var imageData = memoryStream.ToArray();
+                            using (var ms = new MemoryStream(imageData))
                             {
-                                ms.WriteTo(fs);
+                                using (var fs = new FileStream("wwwroot/images/" + $"{image.Filename}", FileMode.Create))
+                                {
+                                    ms.WriteTo(fs);
+                                }
                             }
+                            // обработать изображение
                         }
-                        // обработать изображение
                     }
                 }
             }
