@@ -79,8 +79,7 @@ namespace OLIVA_API.Controllers
             //перебор по tovarId
             foreach (var tovarImg in tovarsImageDB)
             {
-                bool resultImg = _specifyImagesForTovarIntoDB.SpecifyImage(tovarImg);
-
+                bool resultImg = _specifyImagesForTovarIntoDB.DownloadImage(tovarImg.TovarId);
             }
             return new string[] { "ДА!", "СДЕЛАНО!" };
         }
