@@ -40,7 +40,7 @@ namespace OLIVA_API.Services.Concrete
                     {
                         imgTovar.Add(new ImgOfTovar
                         {
-                            ImgPath = reader["ImageName"].ToString(),
+                            ImgPath = "https://localhost:7064/images/" + reader["ImageName"].ToString(),
                             TovarId = reader["TovarId"].ToString()
                         });
                     }
