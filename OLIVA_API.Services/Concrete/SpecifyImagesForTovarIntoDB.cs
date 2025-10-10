@@ -20,16 +20,15 @@ namespace OLIVA_API.Services.Concrete
         {
             connectionString = config["ConnectionStrings:DefaultConnection"];
         }
-        public List<ImgOfTovar> GetTovarIdImg(string id)
+        public List<string> GetTovarIdImg(string id)
         {
-            List<ImgOfTovar> imgTovar = new List<ImgOfTovar>();
+            List<string> imgTovar = new List<string>();
 
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
                 string sql = "SELECT " +
-                    "ImageName, " +
-                    "TovarId " +
+                    "ImageName " +
                     "FROM dbo.ImageOfTovarId Where TovarId = @id";
                 SqlCommand command = new SqlCommand(sql, connection);
                 command.Parameters.AddWithValue("@id", id);
@@ -38,11 +37,7 @@ namespace OLIVA_API.Services.Concrete
                 {
                     while (reader.Read())
                     {
-                        imgTovar.Add(new ImgOfTovar
-                        {
-                            ImgPath = "https://localhost:7064/images/" + reader["ImageName"].ToString(),
-                            TovarId = reader["TovarId"].ToString()
-                        });
+                        imgTovar.Add("https://localhost:7064/images/" + reader["ImageName"].ToString());
                     }
                     connection.Close();
                 }

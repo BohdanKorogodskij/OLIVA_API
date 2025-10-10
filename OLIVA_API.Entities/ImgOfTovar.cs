@@ -8,7 +8,7 @@ namespace OLIVA_API.Entities
 {
     public class ImgOfTovar
     {
-        public string ImgPath { get; set; }
+        public string Path { get; set; }
         public string TovarId { get; set; }
     }
 }

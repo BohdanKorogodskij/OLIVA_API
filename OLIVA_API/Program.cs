@@ -22,16 +22,16 @@ namespace OLIVA_API
             builder.Services.AddTransient<ICleanTovarTable, CleanTovarTable>();
             builder.Services.AddTransient<IRESEEDIdent, RESEEDIdent>();
             builder.Services.AddTransient<ISpecifyImagesForTovarIntoDB, SpecifyImagesForTovarIntoDB>();
-            
+
 
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("CorsPolicy",
-                    builder => builder
-                        .AllowAnyMethod()
-                        .AllowCredentials()
-                        .SetIsOriginAllowed((host) => true)
-                        .AllowAnyHeader());
+                    builder =>
+                    {
+                        builder
+                        .AllowAnyOrigin();
+                    });
             });
 
             var app = builder.Build();
@@ -45,6 +45,7 @@ namespace OLIVA_API
 
             app.UseAuthorization();
 
+            // подключил cors
             app.UseCors("CorsPolicy");
 
             app.MapControllers();

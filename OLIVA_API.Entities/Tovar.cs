@@ -12,6 +12,9 @@ namespace OLIVA_API.Entities
         public string Name { get; set; }
         public int SalePrice { get; set; }
         public string Description { get; set; }
-        public List<ImgOfTovar> imgPath { get; set; }
+        public string img { get; set; }
+        public string tovarId { get; set; }
+        //public List<ImgOfTovar> imgPath { get; set; }
+        //public ImgOfTovar imgPath { get; set; }
     }
 }

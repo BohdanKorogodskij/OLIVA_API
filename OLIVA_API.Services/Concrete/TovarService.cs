@@ -73,8 +73,14 @@ namespace OLIVA_API.Services.Concrete
                             Id = Convert.ToInt32(reader["Id"]),
                             Name = reader["Name"].ToString(),
                             SalePrice = Convert.ToInt32(reader["SalePrice"]),
-                            Description = reader["Description"].ToString(),
-                            imgPath = _specifyImagesForTovarIntoDB.GetTovarIdImg(reader["TovarIdSklad"].ToString())
+                            Description = reader["Description"].ToString(),//https://localhost:7064/images/
+                            img = _specifyImagesForTovarIntoDB.GetTovarIdImg(reader["TovarIdSklad"].ToString()).FirstOrDefault("https://localhost:7064/images/082_original.jpg"),
+                            tovarId = reader["TovarIdSklad"].ToString()
+                            //imgPath = _specifyImagesForTovarIntoDB.GetTovarIdImg(reader["TovarIdSklad"].ToString()).FirstOrDefault(new ImgOfTovar
+                            //{
+                            //    Path = "https://localhost:7064/images/082_original.jpg",
+                            //    TovarId = "123"
+                            //})
                         });
                     }
                     connection.Close();
